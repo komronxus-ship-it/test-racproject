@@ -1,0 +1,1333 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NishaHome</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Раскладка: «паспорт изделия». Каждая модель показана как технический чертёж с размерами и табличкой характеристик. */
+:root{
+  --bg:#ECEFF1;
+  --surface:#FFFFFF;
+  --surface-2:#F4F6F7;
+  --ink:#15202B;
+  --ink-2:#4F5C68;
+  --line:#D2D9DE;
+  --accent:#0B7A85;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#D9EEF0;
+  --led:#E89A00;
+  --danger:#B3261E;
+  --sale:#B3261E;--sale-ink:#FFFFFF;
+  --e-a:#2FB36A;--e-b:#7CC242;--e-c:#D8D23A;--e-d:#F2B531;--e-e:#F18A2E;--e-f:#E5503A;--e-g:#C23B3B;
+  --font-display:'IBM Plex Sans Condensed','Arial Narrow',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E151B;--surface:#16202A;--surface-2:#1C2833;--ink:#E7ECF0;--ink-2:#9BA9B5;--line:#2A3946;
+    --accent:#3FC1CD;--accent-ink:#06242A;--accent-soft:#12343A;--led:#F5B93B;--danger:#FF8A80;--sale:#FF8A80;--sale-ink:#2A0A07;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E151B;--surface:#16202A;--surface-2:#1C2833;--ink:#E7ECF0;--ink-2:#9BA9B5;--line:#2A3946;
+  --accent:#3FC1CD;--accent-ink:#06242A;--accent-soft:#12343A;--led:#F5B93B;--danger:#FF8A80;--sale:#FF8A80;--sale-ink:#2A0A07;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.005em}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--ink-2)}
+.wrap{max-width:1320px;margin-left:auto;margin-right:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Кнопки и поля */
+.btn{font:600 14px/1 var(--font-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:11px 16px;border-radius:6px;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:border-color .15s,filter .15s}
+.btn:hover{border-color:var(--ink-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.small{min-height:36px;padding:8px 12px;font-size:13px}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--accent-ink);color:var(--accent);font:600 12px var(--font-mono)}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.input{width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px}
+textarea.input{min-height:76px;resize:vertical}
+.form-error{color:var(--danger);font-size:14px;min-height:1.2em}
+
+/* Шапка */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 23px var(--font-display);color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px;flex:none}
+.nav{display:flex;gap:4px;margin-left:12px}
+.nav a{padding:8px 10px;color:var(--ink-2);text-decoration:none;font-weight:500;border-radius:4px}
+.nav a:hover{color:var(--ink);background:var(--surface-2)}
+.header-actions{margin-left:auto;display:flex;gap:8px}
+@media (max-width:1000px){.nav{display:none}}
+@media (max-width:520px){.site-header .wrap{gap:8px}.brand{font-size:19px;gap:8px}.brand svg{width:26px;height:26px}.header-actions{gap:6px}.header-actions .btn{padding:10px 12px}}
+@media (max-width:420px){.cart-word{display:none}}
+
+/* Первый экран */
+.hero{padding-top:64px;padding-bottom:40px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:32px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font:500 12px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.hero h1{font-size:clamp(38px,6vw,76px);font-weight:700}
+.lead{color:var(--ink-2);font-size:19px;max-width:56ch;margin:16px 0 22px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.plate{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:6px;padding:26px 22px 20px;display:grid;gap:14px}
+.plate::before,.plate::after{content:"";position:absolute;top:9px;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--ink-2)}
+.plate::before{left:9px}
+.plate::after{right:9px}
+.plate h2{font:600 12px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;text-align:center;color:var(--ink-2)}
+.plate-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plate .input{font:500 20px var(--font-mono);text-align:center}
+.plate-note{font-size:13px;color:var(--ink-2)}
+.plate-result{font:500 13px var(--font-mono);color:var(--accent);min-height:1.4em}
+
+/* Каталог */
+.section{padding-top:52px;padding-bottom:52px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.section-head h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+.cat{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--ink);font:600 14px/1.25 var(--font-body);text-align:left;min-width:0}
+.cat svg{width:26px;height:26px;flex:none;color:var(--ink-2)}
+.cat small{display:block;font:400 12px var(--font-mono);color:var(--ink-2)}
+.cat[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.cat[aria-pressed="true"] svg{color:var(--accent)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.toolbar .grow{flex:1 1 240px;min-width:0}
+.toolbar select.input{width:auto;min-width:200px;flex:0 1 auto}
+.result-count{font:500 12px var(--font-mono);color:var(--ink-2);letter-spacing:.04em;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.fig{position:relative;display:block;width:100%;aspect-ratio:6/5;border:0;border-bottom:1px solid var(--line);padding:0;overflow:hidden;cursor:pointer;background-color:var(--surface-2);
+  background-image:linear-gradient(color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--line) 55%,transparent) 1px,transparent 1px);
+  background-size:20px 20px;background-position:-1px -1px}
+.fig.static{cursor:default;border:1px solid var(--line);border-radius:6px}
+.fig svg{width:100%;height:100%;display:block}
+.fig img{width:100%;height:100%;object-fit:contain;display:block;background:var(--surface)}
+.d-body{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.d-line{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}
+.d-thin{fill:none;stroke:var(--ink-2);stroke-width:.9;stroke-linecap:round}
+.d-fill{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.2}
+.d-led{fill:var(--led);stroke:none}
+.d-dim{fill:none;stroke:var(--accent);stroke-width:1}
+.d-txt{fill:var(--accent);font:500 10px var(--font-mono)}
+.eclass{position:absolute;top:10px;left:10px;min-width:26px;height:26px;display:grid;place-items:center;padding:0 6px;font:700 15px var(--font-mono);border-radius:3px;color:#10181F;border:1px solid rgba(0,0,0,.18)}
+.eclass.inline{position:static;display:inline-grid}
+.e-a{background:var(--e-a)}.e-b{background:var(--e-b)}.e-c{background:var(--e-c)}.e-d{background:var(--e-d)}
+.e-e{background:var(--e-e)}.e-f{background:var(--e-f);color:#fff}.e-g{background:var(--e-g);color:#fff}
+.card-body{padding:14px 14px 8px;display:grid;gap:6px;align-content:start;flex:1}
+.meta{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.card h3{font-size:19px;font-weight:600}
+.link{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.link:hover{color:var(--accent)}
+.dims{font:500 12px var(--font-mono);color:var(--ink-2)}
+.specs{margin:6px 0 0;display:grid;gap:2px}
+.specs div{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding-top:3px;font-size:13px}
+.specs dt{color:var(--ink-2)}
+.specs dd{margin:0;font:500 12.5px var(--font-mono);text-align:right}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px 14px}
+.price{font:700 21px var(--font-display);font-variant-numeric:tabular-nums}
+.price.big{font-size:30px}
+.empty{grid-column:1/-1;padding:40px 16px;text-align:center;border:1px dashed var(--line);border-radius:6px;display:grid;gap:14px;justify-items:center;color:var(--ink-2)}
+
+.sale{position:absolute;top:10px;right:10px;background:var(--sale);color:var(--sale-ink);font:700 13px var(--font-mono);padding:4px 7px;border-radius:3px}
+.old{display:block;margin-top:2px;font:400 13px var(--font-mono);color:var(--ink-2);text-decoration:line-through}
+.more{display:flex;justify-content:center;margin-top:22px}
+.prow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px}
+.prow span:last-child{font:500 13px var(--font-mono);text-align:right}
+
+/* Колесо скидок и подарков */
+.wheel-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:center}
+@media (max-width:760px){.wheel-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
+.wheel-box{position:relative;width:100%;max-width:380px;margin:16px auto 0}
+.wheel-rot{aspect-ratio:1;transition:transform 4.6s cubic-bezier(.12,.62,.1,1);will-change:transform}
+.wheel-rot svg{display:block;width:100%;height:100%}
+.wheel-ptr{position:absolute;top:-12px;left:50%;width:28px;height:34px;transform:translateX(-50%);z-index:2;fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.w-seg{stroke:var(--ink);stroke-width:.8}
+.w-disc{fill:var(--accent-soft)}
+.w-gift{fill:color-mix(in srgb,var(--led) 30%,var(--surface))}
+.w-txt{fill:var(--ink);font:600 11px var(--font-body)}
+.w-ring{fill:none;stroke:var(--ink);stroke-width:2.2}
+.w-hub{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.wheel-info{display:grid;gap:16px;align-content:center;min-width:0}
+.wheel-actions{display:flex;gap:10px;flex-wrap:wrap}
+.wheel-result{font:500 14px/1.5 var(--font-mono);min-height:1.5em}
+.prize-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.prize-list li{display:flex;gap:10px;align-items:baseline;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:5px;font-size:14px;min-width:0}
+.prize-list b{font:700 14px var(--font-mono);color:var(--accent);flex:none}
+.prize-list .gift b{color:var(--ink)}
+
+/* Советы и услуги */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.tip{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:8px;align-content:start}
+.tip h3{font-size:22px;font-weight:600}
+.tip p:last-child{color:var(--ink-2);max-width:46ch}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);overflow:hidden}
+.service{padding:18px;border-left:1px solid var(--line);display:grid;gap:4px;align-content:start}
+.service:first-child{border-left:0}
+.service strong{font:600 18px var(--font-display)}
+.service span{color:var(--ink-2);font-size:14px}
+.site-footer{border-top:1px solid var(--line);background:var(--surface);margin-top:24px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;padding-top:40px;padding-bottom:28px;color:var(--ink-2);font-size:14px}
+@media (max-width:860px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
+.foot-grid>div{min-width:0;display:grid;gap:8px;align-content:start}
+.foot-grid h3{font:600 12px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot-brand{font:700 26px var(--font-display);color:var(--ink)}
+.foot-bottom{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:16px;padding-bottom:28px;color:var(--ink-2);font-size:13px}
+.foot-line{border-top:1px solid var(--line)}
+
+/* Статистика, бренды, вопросы */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stat{background:var(--surface);padding:18px 20px;display:grid;gap:2px}
+.stat b{font:700 38px/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink-2);font-size:14px}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bchip{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--ink);cursor:pointer;font:700 20px var(--font-display);text-align:left;min-width:0}
+.bchip:hover{border-color:var(--accent);color:var(--accent)}
+.bchip small{font:500 12px var(--font-mono);color:var(--ink-2)}
+.faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;align-items:start}
+@media (max-width:420px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+.faq summary{list-style:none;cursor:pointer;padding:16px 18px;font:600 17px/1.3 var(--font-display);display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 22px var(--font-mono);color:var(--accent);flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 18px 16px;color:var(--ink-2);max-width:62ch}
+.site-footer .link{color:var(--accent);font-size:13px;text-decoration:underline}
+
+/* Окна и корзина */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(8,14,20,.58);display:flex;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:fade .15s ease}
+.overlay.right{justify-content:flex-end;align-items:stretch;padding:0}
+.modal{position:relative;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:min(760px,100%);max-height:100%;overflow:auto;padding:24px}
+.modal.narrow{width:min(420px,100%)}
+.x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
+.x:hover{border-color:var(--ink-2)}
+.modal h2{font-size:28px;font-weight:700;padding-right:44px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+@media (max-width:640px){.detail{grid-template-columns:minmax(0,1fr)}}
+.detail-info{display:grid;gap:12px;align-content:start}
+.spec-table div{font-size:14px;padding-top:6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.form-grid .full{grid-column:1/-1}
+.form-grid .third{grid-column:span 1}
+@media (max-width:520px){.form-grid{grid-template-columns:minmax(0,1fr)}}
+.dims-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;grid-column:1/-1}
+.img-pick{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.img-pick .preview{width:88px;height:72px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden;font-size:11px;color:var(--ink-2);text-align:center}
+.img-pick .preview img{width:100%;height:100%;object-fit:cover}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.drawer{background:var(--surface);color:var(--ink);border-left:1px solid var(--line);width:min(430px,100%);height:100%;display:flex;flex-direction:column;position:relative;
+  padding:calc(18px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) 18px;animation:slide .22s ease}
+.drawer h2{font-size:26px;font-weight:700;margin-bottom:14px;padding-right:44px}
+.drawer .x{top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px))}
+.cart-scroll{flex:1;overflow:auto;min-height:0}
+.cart-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line strong{display:block;font-weight:600;overflow-wrap:anywhere}
+.line span.sub{font:400 12.5px var(--font-mono);color:var(--ink-2)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button,.icon-btn{width:32px;height:32px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:5px;cursor:pointer;font-size:17px;line-height:1}
+.qty button:hover,.icon-btn:hover{border-color:var(--ink-2)}
+.qty span{min-width:22px;text-align:center;font:500 14px var(--font-mono)}
+.cart-foot{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.total strong{font:700 24px var(--font-display);font-variant-numeric:tabular-nums}
+.cart-actions{display:flex;gap:10px}
+.cart-actions .btn{flex:1}
+.done{display:grid;gap:12px;align-content:start}
+.done h3{font-size:24px}
+#checkout-form{display:grid;gap:12px}
+
+/* Админ-панель */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px}
+th{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.num{font:500 13px var(--font-mono);white-space:nowrap}
+.row-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.note{font-size:13px;color:var(--ink-2);margin-top:12px}
+.cred{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px}
+.cred .full{grid-column:1/-1}
+@media (max-width:520px){.cred{grid-template-columns:minmax(0,1fr)}}
+.form-ok{color:var(--accent);font-size:14px;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;z-index:200;max-width:calc(100% - 32px);text-align:center}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slide{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="NishaHome, на главную">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="2" width="26" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="3" y1="9" x2="29" y2="9" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="20" r="6.5" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="8" cy="5.5" r="1.4" fill="var(--led)"/></svg>
+      NishaHome
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#hot">Скидки</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#brands">Бренды</a>
+      <a href="#wheel">Колесо</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn" id="login-btn" type="button">Вход</button>
+      <button class="btn primary" id="cart-btn" type="button" aria-label="Открыть корзину"><span class="cart-word">Корзина</span> <span class="count" id="cart-count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div id="shop-view">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Бытовая техника и электроника</p>
+          <h1>Техника по размеру вашей ниши</h1>
+          <p class="lead">Холодильники, стиральные и посудомоечные машины, плиты, кондиционеры, а также телевизоры, аудиотехника, компьютеры и мониторы. Укажите ширину и высоту места на кухне, и каталог оставит только те крупные модели, которые туда встанут.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#catalog">Смотреть каталог</a>
+            <a class="btn" href="#wheel">Колесо скидок</a>
+            <a class="btn" href="#how">Как выбрать технику</a>
+          </div>
+        </div>
+        <form class="plate" id="niche-form" novalidate>
+          <h2>Подбор по нише</h2>
+          <div class="plate-row">
+            <div class="field"><label for="nw">Ширина, см</label><input class="input" id="nw" type="number" inputmode="decimal" min="1" max="300" placeholder="60"></div>
+            <div class="field"><label for="nh">Высота, см</label><input class="input" id="nh" type="number" inputmode="decimal" min="1" max="300" placeholder="190"></div>
+          </div>
+          <p class="plate-result" id="niche-note" aria-live="polite"></p>
+          <p class="plate-note">Оставьте 1–2 см по бокам и около 5 см сзади для вентиляции. Кондиционеры и электроника в подборе по нише не участвуют.</p>
+          <div class="cart-actions">
+            <button class="btn" type="button" data-act="reset-niche">Сбросить</button>
+            <button class="btn primary" type="submit">Показать модели</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="wrap"><div class="stats" id="stats"></div></div>
+
+    <section class="section" id="hot">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Выгодно сейчас</p><h2>Горячие скидки</h2></div>
+          <button class="btn" type="button" data-act="all-sale">Все товары со скидкой</button>
+        </div>
+        <div class="grid" id="hot-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="wrap">
+        <div class="section-head"><h2>Каталог</h2></div>
+        <div class="cats" id="cats"></div>
+        <div class="toolbar">
+          <div class="grow"><label class="visually-hidden" for="search" style="position:absolute;left:-9999px">Поиск</label><input class="input" id="search" type="search" placeholder="Поиск по названию или бренду" autocomplete="off"></div>
+          <div><button class="btn" id="sale-btn" type="button" data-act="sale" aria-pressed="false">Только со скидкой</button></div>
+          <div><label for="sort" style="position:absolute;left:-9999px">Сортировка</label>
+            <select class="input" id="sort">
+              <option value="default">Сначала по каталогу</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="energy">Сначала экономичные</option>
+              <option value="discount">Сначала большие скидки</option>
+            </select>
+          </div>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+        <div class="more" id="more" hidden><button class="btn" id="more-btn" type="button" data-act="more">Показать ещё</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="brands">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Производители</p><h2>Бренды в каталоге</h2></div></div>
+        <div class="brands" id="brands-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="wheel">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Акция</p><h2>Колесо скидок и подарков</h2></div></div>
+        <div class="wheel-grid">
+          <div class="wheel-box">
+            <svg class="wheel-ptr" viewBox="0 0 28 34" aria-hidden="true"><polygon points="2,2 26,2 14,32"/></svg>
+            <div class="wheel-rot" id="wheel-rot"><svg id="wheel-svg" viewBox="-106 -106 212 212" role="img" aria-label="Колесо скидок и подарков"></svg></div>
+          </div>
+          <div class="wheel-info">
+            <p class="lead" style="margin:0">Крутите колесо раз в день. Выигранная скидка или подарок ждёт в корзине до оформления заказа.</p>
+            <div class="wheel-actions">
+              <button class="btn primary" id="spin-btn" type="button" data-act="spin">Крутить колесо</button>
+              <button class="btn" id="wheel-cart" type="button" data-act="open-cart" hidden>Открыть корзину</button>
+            </div>
+            <p class="wheel-result" id="wheel-result" aria-live="polite"></p>
+            <ul class="prize-list" id="prize-list"></ul>
+            <p class="note" style="margin:0">Демо: приз хранится в этом браузере и действует на один заказ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head"><h2>Как выбрать</h2></div>
+        <div class="tips">
+          <div class="tip"><p class="eyebrow">Размер</p><h3>Сначала измерьте нишу</h3><p>Измерьте ширину, высоту и глубину ниши. Оставьте 1–2 см по бокам и около 5 см сзади, чтобы техника дышала и не перегревалась.</p></div>
+          <div class="tip"><p class="eyebrow">Расход</p><h3>Смотрите на энергокласс</h3><p>Чем ближе класс к A, тем меньше кВт·ч в год. У холодильника, который работает круглые сутки, разница заметна в счетах.</p></div>
+          <div class="tip"><p class="eyebrow">Шум и загрузка</p><h3>Подберите под семью</h3><p>На открытой кухне и в студии берите модели до 45 дБ. Стиральная машина на 5–6 кг подходит одному-двум людям, на 8–10 кг семье из трёх-четырёх.</p></div>
+          <div class="tip"><p class="eyebrow">Экран</p><h3>Диагональ по расстоянию</h3><p>Если сидите в 2,5–3 м от телевизора, берите 50–55″. Дальше 3,5 м лучше 65″ и больше. Размеры телевизоров в каталоге указаны без подставки.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Помощь</p><h2>Вопросы и ответы</h2></div></div>
+        <div class="faq">
+          <details><summary>Как подобрать технику под нишу?</summary><p>Измерьте ширину и высоту ниши и введите их в блок «Подбор по нише» вверху страницы. Каталог оставит только те холодильники, стиральные и посудомоечные машины и плиты, которые туда встанут. Оставьте 1–2 см по бокам и около 5 см сзади.</p></details>
+          <details><summary>Как работает колесо скидок и подарков?</summary><p>Раз в день можно крутить колесо. Выигранная скидка до 10% или подарок сразу появляется в корзине и действует на один заказ. После оформления заказа приз использован, новая попытка будет завтра.</p></details>
+          <details><summary>Как оформить заказ?</summary><p>Добавьте технику в корзину, нажмите «Оформить заказ» и укажите имя, телефон и адрес доставки. В демо-версии заявка никуда не отправляется.</p></details>
+          <details><summary>Что с доставкой и установкой?</summary><p>В магазине предусмотрены доставка, подъём на этаж, установка и вывоз старой техники. Условия и цены в демо-версии примерные, их нужно задать для настоящего магазина.</p></details>
+          <details><summary>Какая гарантия и можно ли вернуть товар?</summary><p>Срок гарантии и условия возврата зависят от производителя и политики магазина. В демо-версии они не указаны, добавьте их перед запуском настоящего сайта.</p></details>
+          <details><summary>Что значит энергокласс на карточке?</summary><p>Энергокласс от A до G показывает расход электричества. Чем ближе к A, тем экономичнее техника. Для холодильника, который работает круглые сутки, разница заметна в счетах.</p></details>
+        </div>
+        <p class="note">Это демо-магазин: условия доставки, гарантии и возврата в ответах примерные.</p>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head"><h2>С доставкой и установкой</h2></div>
+        <div class="services">
+          <div class="service"><strong>Доставка</strong><span>Привезём в согласованное время.</span></div>
+          <div class="service"><strong>Подъём на этаж</strong><span>Занесём технику в квартиру.</span></div>
+          <div class="service"><strong>Установка</strong><span>Подключим и проверим работу.</span></div>
+          <div class="service"><strong>Вывоз старой техники</strong><span>Заберём старую вместе с упаковкой.</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="admin-view" hidden>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Панель управления</p><h2>Товары</h2></div>
+          <div class="head-actions">
+            <button class="btn primary" type="button" data-act="new">Добавить товар</button>
+            <button class="btn" type="button" data-act="reset-demo">Сбросить демо-данные</button>
+            <button class="btn" type="button" data-act="logout">Выйти</button>
+          </div>
+        </div>
+        <p class="result-count" id="admin-count"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Модель</th><th>Категория</th><th>Цена</th><th>Ш×В×Г, см</th><th></th></tr></thead>
+            <tbody id="admin-rows"></tbody>
+          </table>
+        </div>
+        <p class="note">Изменения сохраняются только в этом браузере, другие посетители их не увидят. Для общего каталога нужен сервер с базой данных.</p>
+
+        <div class="section-head" style="margin-top:40px"><div><p class="eyebrow">Доступ</p><h2>Логин и пароль</h2></div></div>
+        <form class="cred" id="cred-form" novalidate>
+          <div class="field full"><label for="cr-cur">Текущий пароль</label><input class="input" id="cr-cur" type="password" autocomplete="current-password"></div>
+          <div class="field full"><label for="cr-login">Новый логин</label><input class="input" id="cr-login" autocomplete="username" autocapitalize="off" placeholder="не короче 3 символов"></div>
+          <div class="field"><label for="cr-pass">Новый пароль</label><input class="input" id="cr-pass" type="password" autocomplete="new-password" placeholder="не короче 6 символов"></div>
+          <div class="field"><label for="cr-pass2">Повторите пароль</label><input class="input" id="cr-pass2" type="password" autocomplete="new-password"></div>
+          <p class="form-error full" id="cr-error" role="alert"></p>
+          <div class="full"><button class="btn primary" type="submit">Сохранить логин и пароль</button></div>
+          <p class="note full" style="margin:0">Логин и пароль хранятся в этом браузере, пароль в виде хэша. Это защита от случайного входа. От взлома она не защищает: код страницы может прочитать любой посетитель.</p>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">NishaHome</p>
+      <p>Бытовая техника и электроника с подбором по размеру ниши.</p>
+    </div>
+    <div>
+      <h3>Категории</h3>
+      <ul id="foot-cats"></ul>
+    </div>
+    <div>
+      <h3>Покупателям</h3>
+      <ul>
+        <li><a href="#hot">Горячие скидки</a></li>
+        <li><a href="#wheel">Колесо скидок и подарков</a></li>
+        <li><a href="#how">Как выбрать технику</a></li>
+        <li><a href="#faq">Вопросы и ответы</a></li>
+        <li><a href="#services">Доставка и установка</a></li>
+      </ul>
+    </div>
+    <div id="contacts">
+      <h3>Контакты</h3>
+      <p>Ташкент, ул. Образцовая, 1</p>
+      <p>+998 71 000 00 00</p>
+      <p>Ежедневно, 9:00–20:00</p>
+      <p class="note" style="margin:0">Адрес и телефон примерные. Замените их на свои.</p>
+    </div>
+  </div>
+  <div class="foot-line">
+    <div class="wrap foot-bottom">
+      <span>NishaHome. Демо-каталог: модели, цены и характеристики условные.</span>
+      <button class="link" type="button" data-act="open-login">Панель управления</button>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="detail-ov" hidden role="dialog" aria-modal="true" aria-labelledby="detail-title">
+  <div class="modal"><button class="x" type="button" data-act="close" aria-label="Закрыть">×</button><div id="detail-body"></div></div>
+</div>
+
+<div class="overlay right" id="cart-ov" hidden role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <aside class="drawer"><button class="x" type="button" data-act="close" aria-label="Закрыть корзину">×</button><h2 id="cart-title">Корзина</h2><div id="cart-body" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></aside>
+</div>
+
+<div class="overlay" id="login-ov" hidden role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <div class="modal narrow">
+    <button class="x" type="button" data-act="close" aria-label="Закрыть">×</button>
+    <h2 id="login-title">Вход в админ-панель</h2>
+    <form id="login-form" novalidate style="display:grid;gap:12px;margin-top:16px">
+      <div class="field"><label for="lg-login">Логин</label><input class="input" id="lg-login" autocomplete="username" autocapitalize="off"></div>
+      <div class="field"><label for="lg-pass">Пароль</label><input class="input" id="lg-pass" type="password" autocomplete="current-password"></div>
+      <p class="form-error" id="lg-error" role="alert"></p>
+      <button class="btn primary" type="submit">Войти</button>
+      <p class="note" id="lg-note" style="margin:0"></p>
+    </form>
+  </div>
+</div>
+
+<div class="overlay" id="form-ov" hidden role="dialog" aria-modal="true" aria-labelledby="pf-title">
+  <div class="modal">
+    <button class="x" type="button" data-act="close" aria-label="Закрыть">×</button>
+    <h2 id="pf-title">Новый товар</h2>
+    <form id="product-form" novalidate>
+      <div class="form-grid">
+        <div class="field full"><label for="pf-name">Название</label><input class="input" id="pf-name" placeholder="Холодильник Nordia NF-360"></div>
+        <div class="field"><label for="pf-brand">Бренд</label><input class="input" id="pf-brand" placeholder="Nordia"></div>
+        <div class="field"><label for="pf-cat">Категория</label><select class="input" id="pf-cat"></select></div>
+        <div class="field"><label for="pf-price">Цена, сум</label><input class="input" id="pf-price" type="number" inputmode="numeric" min="1" step="1000"></div>
+        <div class="field"><label for="pf-old">Старая цена, сум</label><input class="input" id="pf-old" type="number" inputmode="numeric" min="0" step="1000" placeholder="пусто: без скидки"></div>
+        <div class="field"><label for="pf-energy">Энергокласс</label><select class="input" id="pf-energy"></select></div>
+        <div class="dims-row">
+          <div class="field"><label for="pf-w">Ширина, см</label><input class="input" id="pf-w" type="number" inputmode="decimal" min="1"></div>
+          <div class="field"><label for="pf-h">Высота, см</label><input class="input" id="pf-h" type="number" inputmode="decimal" min="1"></div>
+          <div class="field"><label for="pf-d">Глубина, см</label><input class="input" id="pf-d" type="number" inputmode="decimal" min="1"></div>
+        </div>
+        <div class="field full"><label for="pf-desc">Описание</label><textarea class="input" id="pf-desc" rows="3"></textarea></div>
+        <div class="field full"><label for="pf-specs">Характеристики (по одной в строке: название: значение)</label><textarea class="input" id="pf-specs" rows="4" placeholder="Объём: 360 л&#10;Шум: 39 дБ"></textarea></div>
+        <div class="field full">
+          <label for="pf-img">Фото</label>
+          <div class="img-pick">
+            <div class="preview" id="pf-preview"></div>
+            <input id="pf-img" type="file" accept="image/png,image/jpeg,image/webp">
+            <button class="btn small" type="button" data-act="img-clear">Убрать фото</button>
+          </div>
+        </div>
+      </div>
+      <p class="form-error" id="pf-error" role="alert"></p>
+      <div class="form-actions">
+        <button class="btn" type="button" data-act="close">Отмена</button>
+        <button class="btn primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+"use strict";
+
+var CATS=[
+  {id:"fridge",name:"Холодильники"},
+  {id:"washer",name:"Стиральные машины"},
+  {id:"dish",name:"Посудомоечные машины"},
+  {id:"cook",name:"Плиты и духовки"},
+  {id:"ac",name:"Кондиционеры"},
+  {id:"tv",name:"Телевизоры"},
+  {id:"audio",name:"Аудиотехника"},
+  {id:"pc",name:"Компьютеры и мониторы"}
+];
+var FREE={ac:1,tv:1,audio:1,pc:1};
+var NEW_IDS=[];
+var CAT_NAME={};CATS.forEach(function(c){CAT_NAME[c.id]=c.name;});
+var CI={};CATS.forEach(function(c,i){CI[c.id]=i;});
+var ICONS={
+  all:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+  fridge:'<rect x="6" y="2" width="12" height="20" rx="1.5"/><line x1="6" y1="9" x2="18" y2="9"/><line x1="9" y1="5" x2="9" y2="7"/><line x1="9" y1="12" x2="9" y2="16"/>',
+  washer:'<rect x="4" y="2" width="16" height="20" rx="1.5"/><line x1="4" y1="7" x2="20" y2="7"/><circle cx="12" cy="14.5" r="4.5"/><circle cx="7" cy="4.5" r=".7"/>',
+  dish:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><line x1="4" y1="8" x2="20" y2="8"/><line x1="8" y1="11" x2="16" y2="11"/><path d="M8 16h8"/>',
+  cook:'<rect x="3" y="3" width="18" height="18" rx="1.5"/><circle cx="8" cy="7" r="1.3"/><circle cx="12" cy="7" r="1.3"/><circle cx="16" cy="7" r="1.3"/><rect x="6" y="11" width="12" height="7" rx="1"/>',
+  ac:'<rect x="2" y="6" width="20" height="8" rx="2"/><line x1="5" y1="11" x2="19" y2="11"/><path d="M7 17l-1 3M12 17v3M17 17l1 3"/>',
+  tv:'<rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/>',
+  audio:'<rect x="2" y="9" width="20" height="6" rx="1.5"/><circle cx="7" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="12" r="1"/>',
+  pc:'<rect x="5" y="4" width="14" height="10" rx="1"/><path d="M2 18h20l-1.5-4h-17z"/>'
+};
+function icon(id){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[id]+'</svg>';}
+
+var SEED=[
+  {id:"s1",name:"Холодильник Nordia NF-360",brand:"Nordia",cat:"fridge",price:7490000,w:60,h:186,d:65,energy:"E",
+   specs:[["Объём","360 л"],["Охлаждение","No Frost"],["Расход","296 кВт·ч/год"],["Шум","39 дБ"]],
+   desc:"Двухкамерный холодильник с нижней морозильной камерой. No Frost избавляет от разморозки, а стеклянные полки легко мыть."},
+  {id:"s2",name:"Холодильник Kelvin SBS-560",brand:"Kelvin",cat:"fridge",price:14900000,w:91,h:178,d:73,energy:"E",
+   specs:[["Объём","560 л"],["Охлаждение","No Frost"],["Диспенсер","вода со льдом"],["Шум","41 дБ"]],
+   desc:"Side-by-side с двумя вертикальными дверями. Морозильная и холодильная камеры работают независимо."},
+  {id:"s3",name:"Холодильник Brisa CN-250",brand:"Brisa",cat:"fridge",price:4650000,w:55,h:145,d:60,energy:"F",
+   specs:[["Объём","250 л"],["Охлаждение","капельное"],["Расход","262 кВт·ч/год"],["Шум","40 дБ"]],
+   desc:"Компактная модель для небольшой кухни или встроенной ниши высотой до 150 см."},
+  {id:"s4",name:"Стиральная машина Aquaro W-8",brand:"Aquaro",cat:"washer",price:4890000,w:60,h:85,d:48,energy:"C",
+   specs:[["Загрузка","8 кг"],["Отжим","1200 об/мин"],["Мотор","инверторный"],["Шум при отжиме","74 дБ"]],
+   desc:"Фронтальная машина с инверторным мотором. Подходит для семьи из трёх-четырёх человек."},
+  {id:"s5",name:"Стиральная машина Aquaro W-10 Steam",brand:"Aquaro",cat:"washer",price:7290000,w:60,h:85,d:58,energy:"A",
+   specs:[["Загрузка","10 кг"],["Отжим","1400 об/мин"],["Пар","есть"],["Шум при отжиме","72 дБ"]],
+   desc:"Большой барабан и паровая обработка тканей. Класс A экономит электричество при частых стирках."},
+  {id:"s6",name:"Стиральная машина Brisa Slim-6",brand:"Brisa",cat:"washer",price:3950000,w:60,h:85,d:34,energy:"D",
+   specs:[["Загрузка","6 кг"],["Отжим","1000 об/мин"],["Программы","15"],["Шум при отжиме","76 дБ"]],
+   desc:"Узкая машина глубиной 34 см. Встанет в тесную ванную или в коридорный шкаф."},
+  {id:"s7",name:"Стирально-сушильная Nordia WD-9/6",brand:"Nordia",cat:"washer",price:8990000,w:60,h:85,d:60,energy:"D",
+   specs:[["Стирка","9 кг"],["Сушка","6 кг"],["Отжим","1400 об/мин"],["Шум при отжиме","74 дБ"]],
+   desc:"Стирает и сушит в одном барабане, когда нет места для отдельной сушилки."},
+  {id:"s8",name:"Посудомоечная машина Terma DW-60",brand:"Terma",cat:"dish",price:5890000,w:60,h:85,d:60,energy:"E",
+   specs:[["Вместимость","14 комплектов"],["Расход воды","11 л"],["Шум","44 дБ"],["Программы","8"]],
+   desc:"Полноразмерная отдельностоящая машина с тихим мотором и тремя уровнями загрузки."},
+  {id:"s9",name:"Посудомоечная машина Terma DW-45",brand:"Terma",cat:"dish",price:4790000,w:45,h:85,d:60,energy:"E",
+   specs:[["Вместимость","10 комплектов"],["Расход воды","9 л"],["Шум","47 дБ"],["Программы","6"]],
+   desc:"Узкая модель шириной 45 см для небольшой кухни."},
+  {id:"s10",name:"Духовой шкаф Terma OV-70",brand:"Terma",cat:"cook",price:4290000,w:60,h:60,d:55,energy:"A",
+   specs:[["Объём","70 л"],["Режимы","9"],["Нагрев","электрический"],["Конвекция","есть"]],
+   desc:"Встраиваемый электрический духовой шкаф стандартного размера 60×60 см."},
+  {id:"s11",name:"Газовая плита Brisa GS-5060",brand:"Brisa",cat:"cook",price:3190000,w:50,h:85,d:60,energy:"",
+   specs:[["Конфорки","4 газовые"],["Духовка","55 л"],["Розжиг","электрический"],["Газ-контроль","есть"]],
+   desc:"Классическая плита с духовкой и газ-контролем. Газ-контроль перекрывает подачу, если пламя погасло."},
+  {id:"s12",name:"Кондиционер Kelvin Inverter 12",brand:"Kelvin",cat:"ac",price:4990000,w:80,h:29,d:20,energy:"A",
+   specs:[["Площадь","до 35 м²"],["Мощность охлаждения","3,5 кВт"],["Тип","инверторный сплит"],["Шум внутреннего блока","24 дБ"]],
+   desc:"Инверторная сплит-система для спальни или небольшой гостиной. Размеры указаны для внутреннего блока."},
+  {id:"s13",name:"Кондиционер Kelvin Inverter 18",brand:"Kelvin",cat:"ac",price:6890000,w:95,h:31,d:22,energy:"A",
+   specs:[["Площадь","до 50 м²"],["Мощность охлаждения","5,3 кВт"],["Тип","инверторный сплит"],["Управление","Wi-Fi"]],
+   desc:"Сплит-система для большой комнаты. Размеры указаны для внутреннего блока."},
+  {id:"s14",name:"Телевизор Lumen L55 4K",brand:"Lumen",cat:"tv",price:6490000,w:123,h:72,d:7,energy:"F",
+   specs:[["Диагональ","55″"],["Разрешение","4K UHD"],["Частота","60 Гц"],["Smart TV","есть"]],
+   desc:"Телевизор с 4K-матрицей и встроенным Smart TV. Размеры указаны без подставки."},
+  {id:"s15",name:"Телевизор Lumen QL65 QLED",brand:"Lumen",cat:"tv",price:11900000,w:145,h:83,d:6,energy:"E",
+   specs:[["Диагональ","65″"],["Матрица","QLED"],["Частота","120 Гц"],["Smart TV","есть"]],
+   desc:"Большой QLED-экран с частотой 120 Гц для кино и игр. Размеры указаны без подставки."},
+  {id:"s16",name:"Телевизор Vizor V43 Full HD",brand:"Vizor",cat:"tv",price:3190000,w:96,h:57,d:8,energy:"E",
+   specs:[["Диагональ","43″"],["Разрешение","Full HD"],["Частота","60 Гц"],["Smart TV","есть"]],
+   desc:"Недорогой телевизор для спальни или кухни. Размеры указаны без подставки."},
+  {id:"s17",name:"Саундбар Sonar B300",brand:"Sonar",cat:"audio",price:1890000,w:90,h:7,d:10,energy:"",
+   specs:[["Мощность","300 Вт"],["Каналы","2.1"],["Сабвуфер","беспроводной"],["Bluetooth","есть"]],
+   desc:"Саундбар с беспроводным сабвуфером. Подходит к телевизорам от 43″ и усиливает звук фильмов."},
+  {id:"s18",name:"Колонка Sonar Party 200",brand:"Sonar",cat:"audio",price:2290000,w:30,h:62,d:28,energy:"",
+   specs:[["Мощность","200 Вт"],["Bluetooth","есть"],["Вход для микрофона","есть"],["Подсветка","есть"]],
+   desc:"Напольная колонка для вечеринок и караоке."},
+  {id:"s19",name:"Ноутбук Nexa Book 15",brand:"Nexa",cat:"pc",price:8990000,w:36,h:24,d:24,energy:"",
+   specs:[["Экран","15,6″ Full HD"],["Процессор","8 ядер"],["Память","16 ГБ"],["SSD","512 ГБ"]],
+   desc:"Ноутбук для работы и учёбы с запасом по памяти. Размеры указаны с открытой крышкой."},
+  {id:"s20",name:"Ноутбук Nexa Air 14",brand:"Nexa",cat:"pc",price:11490000,w:31,h:22,d:22,energy:"",
+   specs:[["Экран","14″ IPS"],["Память","16 ГБ"],["SSD","512 ГБ"],["Вес","1,3 кг"]],
+   desc:"Лёгкий ноутбук для поездок и учёбы. Размеры указаны с открытой крышкой."},
+  {id:"s21",name:"Монитор Vizor M27 QHD",brand:"Vizor",cat:"pc",price:3290000,w:61,h:46,d:20,energy:"E",
+   specs:[["Диагональ","27″"],["Разрешение","QHD"],["Матрица","IPS"],["Частота","75 Гц"]],
+   desc:"Монитор для работы и учёбы. Размеры указаны с подставкой."}
+];
+function P(id,cat,name,brand,price,old,w,h,d,energy,specs,desc){return {id:id,name:name,brand:brand,cat:cat,price:price,old:old,w:w,h:h,d:d,energy:energy,specs:specs,desc:desc};}
+SEED.push(
+  /* Холодильники */
+  P("s22","fridge","Холодильник Nordia NF-300 Slim","Nordia",6290000,0,55,175,63,"E",[["Объём","300 л"],["Охлаждение","No Frost"],["Расход","270 кВт·ч/год"],["Шум","38 дБ"]],"Узкий двухкамерный холодильник для небольшой кухни."),
+  P("s23","fridge","Холодильник Brisa OD-180","Brisa",3290000,3790000,50,120,55,"F",[["Объём","180 л"],["Охлаждение","капельное"],["Расход","240 кВт·ч/год"],["Шум","38 дБ"]],"Невысокая модель встанет под столешницу или в нишу до 125 см."),
+  P("s24","fridge","Холодильник Kelvin FD-420","Kelvin",8990000,0,70,190,68,"E",[["Объём","420 л"],["Охлаждение","No Frost"],["Зона свежести","есть"],["Шум","40 дБ"]],"Просторная модель с отделением для хранения свежих продуктов."),
+  P("s25","fridge","Холодильник Nordia FD-480 French","Nordia",12900000,14500000,84,180,70,"E",[["Объём","480 л"],["Дверцы","французские"],["Охлаждение","No Frost"],["Шум","40 дБ"]],"Две дверцы в холодильной камере и выдвижная морозильная."),
+  P("s26","fridge","Холодильник Brisa CN-300","Brisa",5190000,0,60,175,62,"F",[["Объём","300 л"],["Охлаждение","No Frost"],["Расход","281 кВт·ч/год"],["Шум","41 дБ"]],"Практичный двухкамерный холодильник по доступной цене."),
+  P("s27","fridge","Морозильная камера Kelvin FZ-200","Kelvin",4490000,4990000,60,140,62,"E",[["Объём","200 л"],["Ящиков","6"],["Охлаждение","No Frost"],["Шум","39 дБ"]],"Вертикальная морозильная камера для заготовок на сезон."),
+  P("s28","fridge","Холодильник Kelvin SBS-640 Smart","Kelvin",17900000,0,91,179,74,"E",[["Объём","640 л"],["Охлаждение","No Frost"],["Экран на дверце","есть"],["Wi-Fi","есть"]],"Side-by-side с сенсорным экраном и управлением со смартфона."),
+  /* Стиральные машины */
+  P("s29","washer","Стиральная машина Aquaro W-7 Eco","Aquaro",4190000,4690000,60,85,46,"D",[["Загрузка","7 кг"],["Отжим","1000 об/мин"],["Мотор","инверторный"],["Шум при отжиме","73 дБ"]],"Экономичная машина для семьи из двух-трёх человек."),
+  P("s30","washer","Стиральная машина Brisa W-5","Brisa",3290000,0,60,85,40,"D",[["Загрузка","5 кг"],["Отжим","800 об/мин"],["Программы","12"],["Шум при отжиме","75 дБ"]],"Небольшая машина для одного-двух человек."),
+  P("s31","washer","Стиральная машина Nordia W-9 Pro","Nordia",6490000,0,60,85,60,"B",[["Загрузка","9 кг"],["Отжим","1400 об/мин"],["Пар","есть"],["Шум при отжиме","71 дБ"]],"Вместительная машина с паровой обработкой и тихим мотором."),
+  P("s32","washer","Стиральная машина Aquaro Top-6","Aquaro",4590000,4990000,40,90,60,"D",[["Загрузка","6 кг"],["Тип","вертикальная"],["Отжим","1000 об/мин"],["Шум при отжиме","72 дБ"]],"Вертикальная загрузка экономит место перед машиной. Ширина 40 см."),
+  P("s33","washer","Стиральная машина Kelvin W-12 XL","Kelvin",9890000,0,60,85,65,"B",[["Загрузка","12 кг"],["Отжим","1400 об/мин"],["Мотор","инверторный"],["Wi-Fi","есть"]],"Большой барабан для одеял и крупных вещей."),
+  P("s34","washer","Стиральная машина Terma Built-in 8","Terma",7490000,8190000,60,82,55,"C",[["Загрузка","8 кг"],["Отжим","1200 об/мин"],["Установка","встраиваемая"],["Шум при отжиме","72 дБ"]],"Встраивается под столешницу кухонного гарнитура."),
+  /* Посудомоечные машины */
+  P("s35","dish","Посудомоечная машина Terma DW-60 Pro","Terma",7190000,7990000,60,85,60,"D",[["Вместимость","14 комплектов"],["Расход воды","9 л"],["Шум","42 дБ"],["Программы","10"]],"Полноразмерная машина с экономичным расходом воды."),
+  P("s36","dish","Посудомоечная машина Terma DW-45 Slim","Terma",5390000,0,45,85,58,"E",[["Вместимость","9 комплектов"],["Расход воды","9 л"],["Шум","49 дБ"],["Программы","5"]],"Узкая отдельностоящая модель для небольшой кухни."),
+  P("s37","dish","Посудомоечная машина Aquaro DW-60 Built-in","Aquaro",6490000,0,60,82,55,"E",[["Вместимость","13 комплектов"],["Установка","встраиваемая"],["Шум","44 дБ"],["Расход воды","10 л"]],"Встраиваемая модель под столешницу."),
+  P("s38","dish","Посудомоечная машина Brisa DW-45B","Brisa",4390000,4890000,45,82,55,"F",[["Вместимость","9 комплектов"],["Установка","встраиваемая"],["Шум","48 дБ"],["Программы","5"]],"Узкая встраиваемая машина по доступной цене."),
+  P("s39","dish","Настольная посудомойка Brisa Mini-6","Brisa",2890000,0,55,44,50,"E",[["Вместимость","6 комплектов"],["Установка","настольная"],["Шум","52 дБ"],["Расход воды","7 л"]],"Компактная модель для столешницы, подключается без монтажа."),
+  P("s40","dish","Посудомоечная машина Kelvin DW-60 Max","Kelvin",8890000,0,60,85,60,"C",[["Вместимость","15 комплектов"],["Расход воды","8 л"],["Шум","40 дБ"],["Сушка","конденсационная"]],"Большая камера и тихая работа для семьи побольше."),
+  P("s41","dish","Посудомоечная машина Aquaro DW-60 Silent","Aquaro",7790000,8590000,60,85,60,"D",[["Вместимость","14 комплектов"],["Шум","38 дБ"],["Мотор","инверторный"],["Программы","8"]],"Одна из самых тихих моделей каталога."),
+  P("s42","dish","Посудомоечная машина Nordia DW-60 Basic","Nordia",4990000,0,60,85,60,"F",[["Вместимость","12 комплектов"],["Расход воды","12 л"],["Шум","49 дБ"],["Программы","5"]],"Базовая полноразмерная машина без лишних функций."),
+  /* Плиты и духовки */
+  P("s43","cook","Электрическая плита Brisa ES-5060","Brisa",4390000,0,50,85,60,"B",[["Конфорки","4 электрические"],["Духовка","58 л"],["Панель","стеклокерамика"],["Режимы","5"]],"Электрическая плита с гладкой стеклокерамической панелью."),
+  P("s44","cook","Газовая плита Brisa GS-6060","Brisa",3890000,4290000,60,85,60,"",[["Конфорки","5 газовых"],["Духовка","65 л"],["Газ-контроль","есть"],["Розжиг","электрический"]],"Широкая плита с пятью конфорками и газ-контролем."),
+  P("s45","cook","Духовой шкаф Terma OV-45 Compact","Terma",5290000,5890000,60,45,55,"A",[["Объём","45 л"],["Режимы","8"],["Нагрев","электрический"],["Конвекция","есть"]],"Компактный встраиваемый духовой шкаф высотой 45 см."),
+  P("s46","cook","Духовой шкаф Terma OV-80 Steam","Terma",8990000,0,60,60,55,"A",[["Объём","80 л"],["Режимы","12"],["Пар","есть"],["Самоочистка","есть"]],"Духовой шкаф с паровым режимом и самоочисткой."),
+  P("s47","cook","Микроволновая печь Terma MW-25 встраиваемая","Terma",2890000,0,60,38,55,"",[["Объём","25 л"],["Мощность","900 Вт"],["Гриль","есть"],["Управление","сенсорное"]],"Встраиваемая микроволновка высотой 38 см."),
+  P("s48","cook","Электрическая плита Nordia ES-6060","Nordia",5690000,6290000,60,85,60,"B",[["Конфорки","4, стеклокерамика"],["Духовка","70 л"],["Конвекция","есть"],["Таймер","есть"]],"Электрическая плита с большой духовкой и конвекцией."),
+  P("s49","cook","Комбинированная плита Brisa CS-5060","Brisa",4190000,0,50,85,60,"",[["Конфорки","3 газовые и 1 электрическая"],["Духовка","55 л"],["Газ-контроль","есть"],["Розжиг","электрический"]],"Три газовые конфорки и одна электрическая для долгой готовки."),
+  P("s50","cook","Газовая плита Nordia GS-5055 Slim","Nordia",3590000,3990000,50,85,55,"",[["Конфорки","4 газовые"],["Духовка","50 л"],["Газ-контроль","есть"],["Гриль","есть"]],"Неглубокая плита для небольшой кухни."),
+  /* Кондиционеры */
+  P("s51","ac","Кондиционер Kelvin Inverter 09","Kelvin",3990000,4490000,72,26,19,"A",[["Площадь","до 25 м²"],["Мощность охлаждения","2,6 кВт"],["Тип","инверторный сплит"],["Шум внутреннего блока","22 дБ"]],"Тихий инвертор для небольшой спальни. Размеры указаны для внутреннего блока."),
+  P("s52","ac","Кондиционер Kelvin Inverter 24","Kelvin",8490000,0,103,33,23,"A",[["Площадь","до 70 м²"],["Мощность охлаждения","7,0 кВт"],["Тип","инверторный сплит"],["Wi-Fi","есть"]],"Для большой гостиной или студии. Размеры указаны для внутреннего блока."),
+  P("s53","ac","Кондиционер Brisa On/Off 09","Brisa",2890000,3290000,74,27,20,"B",[["Площадь","до 25 м²"],["Мощность охлаждения","2,6 кВт"],["Тип","классический сплит"],["Шум внутреннего блока","26 дБ"]],"Бюджетный сплит для небольшой комнаты. Размеры указаны для внутреннего блока."),
+  P("s54","ac","Кондиционер Brisa On/Off 12","Brisa",3390000,0,80,28,20,"B",[["Площадь","до 35 м²"],["Мощность охлаждения","3,5 кВт"],["Тип","классический сплит"],["Шум внутреннего блока","27 дБ"]],"Классический сплит без инвертора. Размеры указаны для внутреннего блока."),
+  P("s55","ac","Кондиционер Aquaro Frost 12 Wi-Fi","Aquaro",5490000,0,80,29,20,"A",[["Площадь","до 35 м²"],["Мощность охлаждения","3,5 кВт"],["Wi-Fi","есть"],["Шум внутреннего блока","24 дБ"]],"Управление со смартфона. Размеры указаны для внутреннего блока."),
+  P("s56","ac","Кондиционер Aquaro Frost 18","Aquaro",7290000,7990000,95,31,22,"A",[["Площадь","до 50 м²"],["Мощность охлаждения","5,3 кВт"],["Тип","инверторный сплит"],["Обогрев","есть"]],"Охлаждает летом и обогревает в межсезонье. Размеры указаны для внутреннего блока."),
+  P("s57","ac","Кондиционер Nordia Cool 12 Plus","Nordia",4290000,0,83,29,21,"B",[["Площадь","до 35 м²"],["Мощность охлаждения","3,5 кВт"],["Тип","инверторный сплит"],["Обогрев","до −15 °C"]],"Инвертор с обогревом при морозе. Размеры указаны для внутреннего блока."),
+  P("s58","ac","Мобильный кондиционер Terma Move 9","Terma",3790000,4290000,34,70,38,"C",[["Площадь","до 25 м²"],["Мощность охлаждения","2,6 кВт"],["Тип","мобильный"],["Шум","53 дБ"]],"Переносной кондиционер без монтажа. Воздуховод нужно вывести в окно."),
+  /* Телевизоры */
+  P("s59","tv","Телевизор Lumen L50 4K","Lumen",5190000,0,112,65,7,"F",[["Диагональ","50″"],["Разрешение","4K UHD"],["Частота","60 Гц"],["Smart TV","есть"]],"Телевизор для спальни и небольшой гостиной. Размеры указаны без подставки."),
+  P("s60","tv","Телевизор Lumen L65 4K","Lumen",8990000,9990000,145,83,7,"F",[["Диагональ","65″"],["Разрешение","4K UHD"],["Частота","60 Гц"],["Smart TV","есть"]],"Большой экран для просмотра фильмов. Размеры указаны без подставки."),
+  P("s61","tv","Телевизор Lumen QL75 QLED","Lumen",17900000,0,168,96,6,"E",[["Диагональ","75″"],["Матрица","QLED"],["Частота","120 Гц"],["Smart TV","есть"]],"Огромный QLED-экран для домашнего кинотеатра. Размеры указаны без подставки."),
+  P("s62","tv","Телевизор Vizor V32 HD","Vizor",1790000,1990000,72,43,8,"E",[["Диагональ","32″"],["Разрешение","HD"],["Частота","60 Гц"],["Smart TV","есть"]],"Небольшой телевизор для кухни. Размеры указаны без подставки."),
+  P("s63","tv","Телевизор Vizor V55 Smart","Vizor",5490000,0,123,72,8,"F",[["Диагональ","55″"],["Разрешение","4K UHD"],["Частота","60 Гц"],["Smart TV","есть"]],"Универсальный 4K-телевизор. Размеры указаны без подставки."),
+  P("s64","tv","Телевизор Lumen OL55 OLED","Lumen",14900000,16500000,123,71,4,"E",[["Диагональ","55″"],["Матрица","OLED"],["Частота","120 Гц"],["Smart TV","есть"]],"Тонкий OLED-экран с глубоким чёрным. Размеры указаны без подставки."),
+  P("s65","tv","Телевизор Vizor V85 Mini LED","Vizor",29900000,0,190,109,7,"F",[["Диагональ","85″"],["Матрица","Mini LED"],["Частота","120 Гц"],["Smart TV","есть"]],"Экран для просторной гостиной. Размеры указаны без подставки."),
+  /* Аудиотехника */
+  P("s66","audio","Саундбар Sonar B500 Atmos","Sonar",3890000,4390000,105,7,12,"",[["Мощность","500 Вт"],["Каналы","5.1.2"],["Сабвуфер","беспроводной"],["Bluetooth","есть"]],"Объёмный звук с эффектом присутствия."),
+  P("s67","audio","Саундбар Sonar B120","Sonar",890000,0,60,6,9,"",[["Мощность","120 Вт"],["Каналы","2.0"],["Подключение","HDMI ARC"],["Bluetooth","есть"]],"Компактный саундбар для небольшого телевизора."),
+  P("s68","audio","Домашний кинотеатр Sonar H5.1","Sonar",5290000,0,26,95,26,"",[["Мощность","600 Вт"],["Каналы","5.1"],["Состав","5 колонок и сабвуфер"],["Bluetooth","есть"]],"Комплект из пяти колонок и сабвуфера. Размеры указаны для напольной колонки."),
+  P("s69","audio","Колонка Sonar Go 20","Sonar",590000,690000,9,22,9,"",[["Мощность","20 Вт"],["Защита","IP67"],["Работа без зарядки","12 ч"],["Bluetooth","есть"]],"Портативная колонка, которой не страшны вода и пыль."),
+  P("s70","audio","Колонка Sonar Party 400","Sonar",3890000,0,38,78,34,"",[["Мощность","400 Вт"],["Bluetooth","есть"],["Вход для микрофона","есть"],["Подсветка","есть"]],"Мощная колонка для праздников."),
+  P("s71","audio","Умная колонка Sonar Home","Sonar",790000,0,10,15,10,"",[["Мощность","15 Вт"],["Wi-Fi","есть"],["Голосовой помощник","есть"],["Bluetooth","есть"]],"Управляет музыкой и умным домом голосом."),
+  P("s72","audio","Акустика для ПК Sonar Desk 2.1","Sonar",690000,790000,15,25,15,"",[["Мощность","40 Вт"],["Каналы","2.1"],["Подключение","3,5 мм и Bluetooth"],["Регулятор басов","есть"]],"Настольная акустика с сабвуфером."),
+  P("s73","audio","Наушники Sonar Buds Max","Sonar",1190000,1390000,19,20,8,"",[["Тип","полноразмерные"],["Работа без зарядки","30 ч"],["Шумоподавление","есть"],["Bluetooth","есть"]],"Беспроводные наушники с шумоподавлением."),
+  /* Компьютеры и мониторы */
+  P("s74","pc","Ноутбук Nexa Book 17","Nexa",12990000,13990000,40,27,27,"",[["Экран","17,3″ Full HD"],["Память","16 ГБ"],["SSD","1 ТБ"],["Процессор","8 ядер"]],"Большой экран для работы с таблицами и монтажа. Размеры указаны с открытой крышкой."),
+  P("s75","pc","Ноутбук Nexa Game 16","Nexa",18900000,0,36,25,26,"",[["Экран","16″, 165 Гц"],["Видеокарта","дискретная"],["Память","16 ГБ"],["SSD","1 ТБ"]],"Игровой ноутбук с быстрым экраном. Размеры указаны с открытой крышкой."),
+  P("s76","pc","Ноутбук Nexa Go 14","Nexa",5990000,6490000,32,22,22,"",[["Экран","14″ HD"],["Память","8 ГБ"],["SSD","256 ГБ"],["Вес","1,4 кг"]],"Доступный ноутбук для учёбы. Размеры указаны с открытой крышкой."),
+  P("s77","pc","Монитор Vizor M24 Full HD","Vizor",1890000,0,54,41,18,"E",[["Диагональ","24″"],["Разрешение","Full HD"],["Матрица","IPS"],["Частота","75 Гц"]],"Недорогой монитор для дома и офиса. Размеры указаны с подставкой."),
+  P("s78","pc","Монитор Vizor M32 4K","Vizor",5290000,5790000,72,52,23,"E",[["Диагональ","32″"],["Разрешение","4K"],["Матрица","IPS"],["Частота","60 Гц"]],"Большой 4K-монитор для работы с графикой. Размеры указаны с подставкой."),
+  P("s79","pc","Монитор Vizor G27 игровой","Vizor",3990000,0,62,47,22,"E",[["Диагональ","27″"],["Разрешение","QHD"],["Частота","165 Гц"],["Отклик","1 мс"]],"Игровой монитор с высокой частотой. Размеры указаны с подставкой."),
+  P("s80","pc","Моноблок Nexa One 24","Nexa",9490000,0,54,42,17,"",[["Экран","23,8″ Full HD"],["Память","16 ГБ"],["SSD","512 ГБ"],["Камера","встроенная"]],"Компьютер и монитор в одном корпусе. Размеры указаны с подставкой.")
+);
+var OLD={s1:8290000,s3:5190000,s4:5290000,s5:7990000,s8:6490000,s9:5190000,s10:4790000,s12:5490000,s14:7290000,s15:12900000,s17:2190000,s18:2590000,s19:9990000,s20:12490000,s21:3690000};
+SEED.forEach(function(s){if(OLD[s.id])s.old=OLD[s.id];if(Number(s.id.slice(1))>=14)NEW_IDS.push(s.id);});
+
+var LS_PRIZE="ibrohimtech.prize.v1",LS_SEEDV="ibrohimtech.seed.v3",LS_PROD="ibrohimtech.products.v1",LS_CART="ibrohimtech.cart.v1",SS_AUTH="ibrohimtech.admin";
+var ADMIN_LOGIN="admin",ADMIN_PASS="admin123";
+var mem={};
+function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return mem[k]||null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){mem[k]=v;return false;}}
+function ssGet(k){try{return sessionStorage.getItem(k);}catch(e){return mem["ss"+k]||null;}}
+function ssSet(k,v){try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){mem["ss"+k]=v;}}
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var nf=new Intl.NumberFormat("ru-RU");
+function money(n){return nf.format(n)+" сум";}
+function plural(n,f){var a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b>1&&b<5)return f[1];if(b===1)return f[0];return f[2];}
+function r(n){return Math.round(n*10)/10;}
+function catName(id){return CAT_NAME[id]||"";}
+
+function norm(p){
+  var o={
+    id:String(p.id),name:String(p.name||"Без названия"),brand:String(p.brand||""),
+    cat:CAT_NAME[p.cat]?p.cat:"fridge",price:Math.max(0,Number(p.price)||0),
+    old:(Number(p.old)>Math.max(0,Number(p.price)||0))?Math.round(Number(p.old)):0,
+    w:Math.max(1,Number(p.w)||1),h:Math.max(1,Number(p.h)||1),d:Math.max(1,Number(p.d)||1),
+    energy:/^[A-G]$/.test(p.energy)?p.energy:"",
+    specs:Array.isArray(p.specs)?p.specs.filter(function(a){return Array.isArray(a)&&a.length>=2;}).map(function(a){return [String(a[0]),String(a[1])];}):[],
+    desc:String(p.desc||""),
+    img:(typeof p.img==="string"&&p.img.indexOf("data:image/")===0)?p.img:""
+  };
+  return o;
+}
+
+var PAGE=12,lastSig="";
+var state={products:[],cart:[],cat:"all",q:"",sort:"default",saleOnly:false,limit:12,nw:0,nh:0,admin:false,cartView:"list",delArm:null,resetArm:false,editId:null,formImg:"",orderName:"",orderPrize:"",rot:0,spinning:false};
+
+function loadProducts(){
+  var v=lsGet(LS_PROD),list=Array.isArray(v)?v.slice():SEED.slice(),changed=false;
+  if(!lsGet(LS_SEEDV)){
+    if(Array.isArray(v)){
+      SEED.forEach(function(s){
+        var ex=null;
+        list.forEach(function(x){if(x&&x.id===s.id)ex=x;});
+        if(!ex){if(NEW_IDS.indexOf(s.id)>=0){list.push(s);changed=true;}}
+        else if(s.old&&ex.old===undefined){ex.old=s.old;changed=true;}
+      });
+    }
+    lsSet(LS_SEEDV,1);
+  }
+  state.products=list.map(norm);
+  if(changed)lsSet(LS_PROD,state.products);
+}
+function saveProducts(){
+  if(!lsSet(LS_PROD,state.products))toast("Не удалось сохранить в браузере. Изменения пропадут после перезагрузки.");
+}
+function loadCart(){
+  var v=lsGet(LS_CART);
+  state.cart=Array.isArray(v)?v.filter(function(c){return c&&typeof c.id==="string"&&c.qty>0;}):[];
+}
+function saveCart(){lsSet(LS_CART,state.cart);}
+function find(id){for(var i=0;i<state.products.length;i++){if(state.products[i].id===id)return state.products[i];}return null;}
+
+/* Чертёж изделия: пропорции берутся из реальных размеров */
+function ln(x1,y1,x2,y2,cls){return '<line class="'+(cls||"d-line")+'" x1="'+r(x1)+'" y1="'+r(y1)+'" x2="'+r(x2)+'" y2="'+r(y2)+'"/>';}
+function ci(cx,cy,rr,cls){return '<circle class="'+(cls||"d-line")+'" cx="'+r(cx)+'" cy="'+r(cy)+'" r="'+r(rr)+'"/>';}
+function rc(x,y,w,h,cls,rx){return '<rect class="'+cls+'" x="'+r(x)+'" y="'+r(y)+'" width="'+r(w)+'" height="'+r(h)+'" rx="'+(rx||2)+'"/>';}
+function detail(p,x,y,w,h){
+  var s="",i;
+  if(p.cat==="fridge"){
+    if(p.w>=80){
+      var cx=x+w/2;
+      s+=ln(cx,y,cx,y+h)+ln(cx-6,y+h*.3,cx-6,y+h*.5)+ln(cx+6,y+h*.3,cx+6,y+h*.5);
+    }else{
+      var sy=y+h*.62;
+      s+=ln(x,sy,x+w,sy)+ln(x+w-7,y+h*.28,x+w-7,y+h*.5)+ln(x+w-7,sy+h*.08,x+w-7,sy+h*.18);
+    }
+  }else if(p.cat==="washer"){
+    var py=y+h*.17,R=Math.min(w*.36,h*.34);
+    s+=ln(x,py,x+w,py)+rc(x+w*.1,y+h*.06,w*.24,h*.06,"d-fill",1)+ci(x+w*.8,y+h*.085,Math.max(2,w*.05),"d-thin");
+    s+=ci(x+w/2,y+h*.6,R,"d-fill")+ci(x+w/2,y+h*.6,R*.66,"d-thin");
+  }else if(p.cat==="dish"){
+    s+=ln(x,y+h*.14,x+w,y+h*.14)+ln(x+w*.18,y+h*.25,x+w*.82,y+h*.25)+ci(x+w*.84,y+h*.07,2,"d-led")+rc(x+w*.1,y+h*.055,w*.3,h*.04,"d-fill",1);
+  }else if(p.cat==="cook"){
+    for(i=0;i<4;i++)s+=ci(x+w*(.2+.2*i),y+h*.09,Math.max(1.8,w*.025),"d-thin");
+    s+=ln(x+w*.14,y+h*.22,x+w*.86,y+h*.22)+rc(x+w*.12,y+h*.29,w*.76,h*.56,"d-fill",2);
+  }else if(p.cat==="tv"||p.cat==="pc"){
+    s+=rc(x+w*.04,y+h*.06,w*.92,h*.78,"d-fill",1.5)+ci(x+w/2,y+h*.93,Math.max(1.2,Math.min(w,h)*.015),"d-led");
+  }else if(p.cat==="audio"){
+    if(w/h>3){
+      for(i=0;i<7;i++)s+=ci(x+w*(.14+.12*i),y+h/2,Math.max(1,h*.16),"d-thin");
+      s+=ci(x+w*.94,y+h/2,Math.max(1,h*.1),"d-led");
+    }else{
+      s+=ci(x+w/2,y+h*.68,w*.32,"d-fill")+ci(x+w/2,y+h*.68,w*.16,"d-thin")+ci(x+w/2,y+h*.24,w*.14,"d-fill")+ci(x+w/2,y+h*.92,1.6,"d-led");
+    }
+  }else if(p.cat==="ac"){
+    s+=ln(x+w*.06,y+h*.74,x+w*.94,y+h*.74)+ln(x+w*.06,y+h*.58,x+w*.94,y+h*.58,"d-thin")+ci(x+w*.9,y+h*.27,2.2,"d-led")+ln(x+w*.08,y+h*.27,x+w*.3,y+h*.27,"d-thin");
+  }
+  return s;
+}
+function figure(p){
+  if(p.img)return '<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'">';
+  var W=240,H=200,k=Math.min(124/p.h,150/p.w),w=p.w*k,h=p.h*k,x=(W-w-26)/2,y=(H-h-22)/2;
+  var yb=y+h+9,xr=x+w+9;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Чертёж: '+esc(p.name)+', '+p.w+' на '+p.h+' см">';
+  s+=rc(x,y,w,h,"d-body",p.cat==="ac"?7:3)+detail(p,x,y,w,h);
+  s+='<path class="d-dim" d="M'+r(x)+' '+r(yb)+'H'+r(x+w)+'M'+r(x)+' '+r(yb-3)+'V'+r(yb+3)+'M'+r(x+w)+' '+r(yb-3)+'V'+r(yb+3)+'"/>';
+  s+='<text class="d-txt" x="'+r(x+w/2)+'" y="'+r(yb+13)+'" text-anchor="middle">'+r(p.w)+'</text>';
+  s+='<path class="d-dim" d="M'+r(xr)+' '+r(y)+'V'+r(y+h)+'M'+r(xr-3)+' '+r(y)+'H'+r(xr+3)+'M'+r(xr-3)+' '+r(y+h)+'H'+r(xr+3)+'"/>';
+  s+='<text class="d-txt" x="'+r(xr+6)+'" y="'+r(y+h/2+3)+'">'+r(p.h)+'</text>';
+  return s+'</svg>';
+}
+function eb(e,inline){return e?'<span class="eclass e-'+e.toLowerCase()+(inline?' inline':'')+'" title="Энергокласс '+e+'">'+e+'</span>':"";}
+
+/* Каталог */
+function disc(p){return p.old>p.price?Math.round((p.old-p.price)/p.old*100):0;}
+function saleBadge(p){var d=disc(p);return d?'<span class="sale">−'+d+'%</span>':"";}
+function oldPrice(p){return disc(p)?'<span class="old">'+money(p.old)+'</span>':"";}
+function matches(p){
+  if(state.cat!=="all"&&p.cat!==state.cat)return false;
+  if(state.saleOnly&&!disc(p))return false;
+  var q=state.q.trim().toLowerCase();
+  if(q&&(p.name+" "+p.brand).toLowerCase().indexOf(q)<0)return false;
+  if(!FREE[p.cat]){
+    if(state.nw&&p.w>state.nw)return false;
+    if(state.nh&&p.h>state.nh)return false;
+  }
+  return true;
+}
+var ER={A:1,B:2,C:3,D:4,E:5,F:6,G:7};
+function erank(e){return ER[e]||9;}
+function card(p){
+  var specs=p.specs.slice(0,3).map(function(s){return '<div><dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd></div>';}).join("");
+  var id=esc(p.id);
+  return '<article class="card">'+
+    '<button type="button" class="fig" data-act="open" data-id="'+id+'" aria-label="Подробнее: '+esc(p.name)+'">'+figure(p)+eb(p.energy)+saleBadge(p)+'</button>'+
+    '<div class="card-body">'+
+      '<p class="meta">'+esc(p.brand)+' · '+esc(catName(p.cat))+'</p>'+
+      '<h3><button type="button" class="link" data-act="open" data-id="'+id+'">'+esc(p.name)+'</button></h3>'+
+      '<p class="dims">'+r(p.w)+' × '+r(p.h)+' × '+r(p.d)+' см</p>'+
+      '<dl class="specs">'+specs+'</dl>'+
+    '</div>'+
+    '<div class="card-foot"><p class="price">'+money(p.price)+oldPrice(p)+'</p><button type="button" class="btn small primary" data-act="add" data-id="'+id+'">В корзину</button></div>'+
+  '</article>';
+}
+function renderCats(){
+  var counts={all:state.products.length};
+  state.products.forEach(function(p){counts[p.cat]=(counts[p.cat]||0)+1;});
+  var html="";
+  [{id:"all",name:"Все категории"}].concat(CATS).forEach(function(c){
+    var n=counts[c.id]||0;
+    html+='<button type="button" class="cat" data-act="cat" data-id="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'">'+icon(c.id)+'<span>'+esc(c.name)+'<small>'+n+' '+plural(n,["модель","модели","моделей"])+'</small></span></button>';
+  });
+  $("cats").innerHTML=html;
+}
+function renderNicheNote(){
+  var el=$("niche-note");
+  if(!state.nw&&!state.nh){el.textContent="Введите размеры, чтобы оставить в каталоге подходящие модели.";return;}
+  var base=state.products.filter(function(p){return !FREE[p.cat];});
+  var fit=base.filter(function(p){return (!state.nw||p.w<=state.nw)&&(!state.nh||p.h<=state.nh);}).length;
+  el.textContent="Подходит по размеру: "+fit+" из "+base.length;
+}
+function renderGrid(){
+  var sb=$("sale-btn");sb.setAttribute("aria-pressed",String(state.saleOnly));sb.classList.toggle("primary",state.saleOnly);
+  var list=state.products.filter(matches);
+  list.sort(function(a,b){
+    if(state.sort==="price-asc")return a.price-b.price;
+    if(state.sort==="price-desc")return b.price-a.price;
+    if(state.sort==="energy")return erank(a.energy)-erank(b.energy)||a.price-b.price;
+    if(state.sort==="discount")return disc(b)-disc(a)||(CI[a.cat]||0)-(CI[b.cat]||0);
+    return (CI[a.cat]||0)-(CI[b.cat]||0);
+  });
+  var sig=[state.cat,state.q,state.sort,state.nw,state.nh,state.saleOnly].join("|");
+  if(sig!==lastSig){state.limit=PAGE;lastSig=sig;}
+  var shown=list.slice(0,state.limit),rest=list.length-shown.length;
+  $("grid").innerHTML=list.length?shown.map(card).join(""):
+    '<div class="empty"><p>Ничего не найдено. Измените запрос или размеры ниши.</p><button type="button" class="btn" data-act="reset-filters">Сбросить фильтры</button></div>';
+  $("result-count").textContent="Показано: "+shown.length+" из "+list.length+(list.length!==state.products.length?" (всего в каталоге "+state.products.length+")":"");
+  $("more").hidden=rest<=0;
+  if(rest>0)$("more-btn").textContent="Показать ещё ("+rest+")";
+  renderNicheNote();
+}
+function renderStats(){
+  var n=state.products.length,cats={},sale=0,mx=0;
+  state.products.forEach(function(p){cats[p.cat]=1;var d=disc(p);if(d){sale++;if(d>mx)mx=d;}});
+  var items=[[n,"моделей в каталоге"],[Object.keys(cats).length,"категорий техники"],[sale,"товаров со скидкой"],[mx?"до "+mx+"%":"нет","максимальная скидка"]];
+  $("stats").innerHTML=items.map(function(a){return '<div class="stat"><b>'+esc(a[0])+'</b><span>'+a[1]+'</span></div>';}).join("");
+}
+function renderHot(){
+  var s=state.products.filter(function(p){return disc(p);}).sort(function(a,b){return disc(b)-disc(a);}),seen={},pick=[];
+  s.forEach(function(p){if(pick.length<4&&!seen[p.cat]){seen[p.cat]=1;pick.push(p);}});
+  s.forEach(function(p){if(pick.length<4&&pick.indexOf(p)<0)pick.push(p);});
+  $("hot-grid").innerHTML=pick.length?pick.map(card).join(""):'<div class="empty"><p>Сейчас скидок нет. Укажите старую цену у товара в панели управления.</p></div>';
+}
+function renderBrands(){
+  var m={};
+  state.products.forEach(function(p){if(p.brand)m[p.brand]=(m[p.brand]||0)+1;});
+  $("brands-list").innerHTML=Object.keys(m).sort().map(function(b){
+    return '<button type="button" class="bchip" data-act="brand" data-id="'+esc(b)+'">'+esc(b)+'<small>'+m[b]+'</small></button>';
+  }).join("");
+}
+function renderFootCats(){
+  $("foot-cats").innerHTML=CATS.map(function(c){return '<li><button type="button" class="link" data-act="goto-cat" data-id="'+c.id+'">'+esc(c.name)+'</button></li>';}).join("");
+}
+function goCatalog(){
+  if(location.hash==="#admin"){location.hash="catalog";return;}
+  var c=$("catalog");if(c&&c.scrollIntoView)c.scrollIntoView();
+}
+function renderShop(){renderStats();renderHot();renderCats();renderGrid();renderBrands();}
+
+/* Карточка товара */
+function openDetail(id){
+  var p=find(id);if(!p)return;
+  var rows='<div><dt>Размеры (Ш × В × Г)</dt><dd>'+r(p.w)+' × '+r(p.h)+' × '+r(p.d)+' см</dd></div>';
+  if(p.energy)rows+='<div><dt>Энергокласс</dt><dd>'+eb(p.energy,true)+'</dd></div>';
+  rows+=p.specs.map(function(s){return '<div><dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd></div>';}).join("");
+  $("detail-body").innerHTML='<div class="detail"><div class="fig static">'+figure(p)+'</div><div class="detail-info">'+
+    '<p class="meta">'+esc(p.brand)+' · '+esc(catName(p.cat))+'</p><h2 id="detail-title">'+esc(p.name)+'</h2>'+
+    '<p class="price big">'+money(p.price)+oldPrice(p)+'</p>'+(p.desc?'<p>'+esc(p.desc)+'</p>':"")+
+    '<dl class="specs spec-table">'+rows+'</dl>'+
+    '<button type="button" class="btn primary" data-act="add" data-id="'+esc(p.id)+'">В корзину</button></div></div>';
+  openOv($("detail-ov"));
+}
+
+/* Корзина */
+function cartLines(){
+  var out=[];
+  state.cart.forEach(function(c){var p=find(c.id);if(p)out.push({p:p,qty:c.qty});});
+  return out;
+}
+function cartAdd(id){
+  var l=state.cart.filter(function(c){return c.id===id;})[0];
+  if(l)l.qty+=1;else state.cart.push({id:id,qty:1});
+  saveCart();renderCart();
+}
+function cartChange(id,d){
+  var l=state.cart.filter(function(c){return c.id===id;})[0];
+  if(!l)return;
+  l.qty+=d;
+  if(l.qty<1)state.cart=state.cart.filter(function(c){return c.id!==id;});
+  saveCart();renderCart();
+}
+function cartRemove(id){state.cart=state.cart.filter(function(c){return c.id!==id;});saveCart();renderCart();}
+function renderCart(){
+  var lines=cartLines(),count=lines.reduce(function(s,l){return s+l.qty;},0),sub=lines.reduce(function(s,l){return s+l.qty*l.p.price;},0),pz=activePrize(),disc2=(pz&&pz.t==="disc")?Math.floor(sub*pz.v/100):0,total=sub-disc2;
+  $("cart-count").textContent=count;
+  var b=$("cart-body"),html="";
+  if(state.cartView==="done"){
+    html='<div class="done"><h3>Заявка принята</h3><p>Спасибо, '+esc(state.orderName)+'. Это демо-версия сайта: заявка сохранена только на этой странице и менеджеру не отправлена.</p>'+(state.orderPrize?'<p>Применён приз: '+esc(state.orderPrize)+'.</p>':"")+'<button type="button" class="btn primary" data-act="to-catalog">Вернуться в каталог</button></div>';
+  }else if(!lines.length){
+    html='<div class="done"><p class="muted">Корзина пуста. Добавьте технику из каталога.</p><button type="button" class="btn primary" data-act="to-catalog">В каталог</button></div>';
+  }else if(state.cartView==="checkout"){
+    html='<div class="cart-scroll"><form id="checkout-form" novalidate>'+
+      '<p class="muted">К оплате: <strong style="color:var(--ink)">'+money(total)+'</strong></p>'+
+      '<div class="field"><label for="co-name">Имя</label><input class="input" id="co-name" autocomplete="name"></div>'+
+      '<div class="field"><label for="co-phone">Телефон</label><input class="input" id="co-phone" type="tel" autocomplete="tel"></div>'+
+      '<div class="field"><label for="co-address">Адрес доставки</label><textarea class="input" id="co-address" rows="2" autocomplete="street-address"></textarea></div>'+
+      '<p class="form-error" id="co-error" role="alert"></p>'+
+      '<div class="cart-actions"><button type="button" class="btn" data-act="back">Назад</button><button type="submit" class="btn primary">Отправить заявку</button></div>'+
+    '</form></div>';
+  }else{
+    html='<div class="cart-scroll"><ul class="cart-list">'+lines.map(function(l){
+      var id=esc(l.p.id);
+      return '<li class="line"><div><strong>'+esc(l.p.name)+'</strong><span class="sub">'+money(l.p.price)+' × '+l.qty+'</span></div>'+
+        '<div class="qty"><button type="button" data-act="dec" data-id="'+id+'" aria-label="Меньше">−</button><span>'+l.qty+'</span><button type="button" data-act="inc" data-id="'+id+'" aria-label="Больше">+</button></div>'+
+        '<button type="button" class="icon-btn" data-act="rm" data-id="'+id+'" aria-label="Убрать из корзины">×</button></li>';
+    }).join("")+'</ul></div>'+
+    '<div class="cart-foot">'+prizeRows(pz,sub,disc2)+'<div class="total"><span class="muted">Итого</span><strong>'+money(total)+'</strong></div><button type="button" class="btn primary" data-act="checkout">Оформить заказ</button></div>';
+  }
+  b.innerHTML=html;
+}
+function openCart(){
+  if(state.cartView==="done")state.cartView="list";
+  renderCart();openOv($("cart-ov"));
+}
+
+/* Окна */
+var lastFocus=null;
+function openOv(el){
+  lastFocus=document.activeElement;
+  el.hidden=false;document.body.classList.add("lock");
+  var f=el.querySelector("input,select,textarea")||el.querySelector(".x");
+  if(f)setTimeout(function(){try{f.focus();}catch(e){}},30);
+}
+function closeOv(el){
+  el.hidden=true;
+  if(!document.querySelector(".overlay:not([hidden])"))document.body.classList.remove("lock");
+  if(lastFocus&&document.contains(lastFocus)){try{lastFocus.focus();}catch(e){}}
+}
+var tt;
+function toast(m){var el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(function(){el.hidden=true;},2600);}
+
+/* Вход и маршруты */
+function refreshHeader(){$("login-btn").textContent=state.admin?"Панель":"Админ";}
+var LS_CRED="ibrohimtech.cred.v1";
+function sha(s){
+  try{
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){
+        return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2);}).join("");
+      });
+    }
+  }catch(e){}
+  return Promise.resolve("plain:"+s);
+}
+function credOk(login,pass){
+  var c=lsGet(LS_CRED);
+  if(!c||!c.login)return Promise.resolve(login===ADMIN_LOGIN&&pass===ADMIN_PASS);
+  return sha(c.salt+pass).then(function(h){return login===c.login&&h===c.hash;});
+}
+function updateLoginNote(){
+  $("lg-note").textContent=lsGet(LS_CRED)?"Введите логин и пароль, которые вы задали в панели управления.":"Демо-доступ: admin / admin123. Сразу после входа смените их внизу панели.";
+}
+function saveCred(){
+  var cur=$("cr-cur").value,lg=$("cr-login").value.trim(),p1=$("cr-pass").value,p2=$("cr-pass2").value,err=$("cr-error");
+  err.textContent="";
+  var c=lsGet(LS_CRED),curLogin=(c&&c.login)?c.login:ADMIN_LOGIN;
+  credOk(curLogin,cur).then(function(good){
+    if(!good){err.textContent="Текущий пароль указан неверно.";return;}
+    if(lg.length<3){err.textContent="Логин должен быть не короче 3 символов.";return;}
+    if(p1.length<6){err.textContent="Пароль должен быть не короче 6 символов.";return;}
+    if(p1!==p2){err.textContent="Пароли не совпадают.";return;}
+    var salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
+    sha(salt+p1).then(function(h){
+      if(!lsSet(LS_CRED,{login:lg,salt:salt,hash:h})){err.textContent="Не удалось сохранить в браузере.";return;}
+      $("cr-cur").value="";$("cr-login").value="";$("cr-pass").value="";$("cr-pass2").value="";
+      updateLoginNote();toast("Логин и пароль изменены");
+    });
+  });
+}
+function showView(v){
+  $("shop-view").hidden=v!=="shop";
+  $("admin-view").hidden=v!=="admin";
+  refreshHeader();
+  if(v==="admin")renderAdmin();
+}
+function openLogin(){$("lg-error").textContent="";updateLoginNote();openOv($("login-ov"));}
+function route(){
+  var h=location.hash.replace("#","");
+  if(h==="admin"){
+    if(state.admin){showView("admin");window.scrollTo(0,0);}
+    else{showView("shop");openLogin();}
+    return;
+  }
+  showView("shop");
+  if(h){var el=document.getElementById(h);if(el&&typeof el.scrollIntoView==="function")el.scrollIntoView();}
+}
+
+/* Админ-панель */
+function renderAdmin(){
+  var rows=state.products.map(function(p){
+    var arm=state.delArm===p.id,id=esc(p.id);
+    return '<tr><td><strong>'+esc(p.name)+'</strong><br><span class="muted">'+esc(p.brand)+'</span></td>'+
+      '<td>'+esc(catName(p.cat))+'</td><td class="num">'+money(p.price)+(disc(p)?' <span class="muted">−'+disc(p)+'%</span>':"")+'</td><td class="num">'+r(p.w)+'×'+r(p.h)+'×'+r(p.d)+'</td>'+
+      '<td><div class="row-actions"><button type="button" class="btn small" data-act="edit" data-id="'+id+'">Изменить</button>'+
+      '<button type="button" class="btn small'+(arm?" danger":"")+'" data-act="del" data-id="'+id+'">'+(arm?"Точно удалить?":"Удалить")+'</button></div></td></tr>';
+  }).join("");
+  $("admin-rows").innerHTML=rows||'<tr><td colspan="5" class="muted">Товаров нет. Добавьте первый.</td></tr>';
+  var n=state.products.length;
+  $("admin-count").textContent="В каталоге: "+n+" "+plural(n,["модель","модели","моделей"]);
+}
+function updateFormImg(){
+  $("pf-preview").innerHTML=state.formImg?'<img src="'+esc(state.formImg)+'" alt="">':"Без фото";
+}
+function openForm(id){
+  var p=id?find(id):null;
+  state.editId=p?p.id:null;state.formImg=p?p.img:"";
+  $("pf-title").textContent=p?"Изменить товар":"Новый товар";
+  $("pf-name").value=p?p.name:"";
+  $("pf-brand").value=p?p.brand:"";
+  $("pf-cat").value=p?p.cat:CATS[0].id;
+  $("pf-price").value=p?p.price:"";
+  $("pf-old").value=(p&&p.old)?p.old:"";
+  $("pf-energy").value=p?p.energy:"";
+  $("pf-w").value=p?p.w:"";$("pf-h").value=p?p.h:"";$("pf-d").value=p?p.d:"";
+  $("pf-desc").value=p?p.desc:"";
+  $("pf-specs").value=p?p.specs.map(function(s){return s[0]+": "+s[1];}).join("\n"):"";
+  $("pf-img").value="";
+  $("pf-error").textContent="";
+  updateFormImg();
+  openOv($("form-ov"));
+}
+function parseSpecs(t){
+  return t.split("\n").map(function(l){return l.trim();}).filter(Boolean).map(function(l){
+    var i=l.indexOf(":");
+    return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:["Параметр",l];
+  });
+}
+function readImage(file,cb){
+  var fr=new FileReader();
+  fr.onerror=function(){cb(null);};
+  fr.onload=function(){
+    var im=new Image();
+    im.onerror=function(){cb(null);};
+    im.onload=function(){
+      var k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+      var g=c.getContext("2d");g.fillStyle="#ffffff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+      try{cb(c.toDataURL("image/jpeg",0.78));}catch(e){cb(null);}
+    };
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+function saveForm(){
+  var name=$("pf-name").value.trim(),price=Number($("pf-price").value),w=Number($("pf-w").value),h=Number($("pf-h").value),d=Number($("pf-d").value);
+  var err=$("pf-error");
+  if(!name){err.textContent="Укажите название.";$("pf-name").focus();return;}
+  if(!(price>0)){err.textContent="Цена должна быть больше нуля.";$("pf-price").focus();return;}
+  if(!(w>0&&h>0&&d>0)){err.textContent="Укажите ширину, высоту и глубину в сантиметрах.";return;}
+  var oldp=Number($("pf-old").value)||0;
+  if(oldp&&oldp<=price){err.textContent="Старая цена должна быть больше текущей. Оставьте поле пустым, если скидки нет.";$("pf-old").focus();return;}
+  var p=norm({
+    id:state.editId||("p"+Date.now().toString(36)),name:name,brand:$("pf-brand").value.trim(),cat:$("pf-cat").value,price:Math.round(price),old:oldp,
+    w:w,h:h,d:d,energy:$("pf-energy").value,specs:parseSpecs($("pf-specs").value),desc:$("pf-desc").value.trim(),img:state.formImg
+  });
+  if(state.editId){state.products=state.products.map(function(x){return x.id===p.id?p:x;});}
+  else state.products.unshift(p);
+  saveProducts();
+  closeOv($("form-ov"));
+  renderAdmin();renderShop();renderCart();
+  toast("Товар сохранён");
+}
+
+/* События */
+document.addEventListener("click",function(e){
+  if(e.target.classList&&e.target.classList.contains("overlay")){closeOv(e.target);return;}
+  var t=e.target.closest("[data-act]");if(!t)return;
+  var act=t.getAttribute("data-act"),id=t.getAttribute("data-id");
+  switch(act){
+    case "open":openDetail(id);break;
+    case "add":cartAdd(id);var p=find(id);toast("Добавлено в корзину: "+(p?p.name:""));break;
+    case "cat":state.cat=id;renderShop();break;
+    case "sale":state.saleOnly=!state.saleOnly;renderGrid();break;
+    case "brand":state.cat="all";state.saleOnly=false;state.q=id;$("search").value=id;renderShop();goCatalog();break;
+    case "goto-cat":state.cat=id;state.saleOnly=false;state.q="";$("search").value="";renderShop();goCatalog();break;
+    case "all-sale":state.cat="all";state.q="";$("search").value="";state.saleOnly=true;renderShop();goCatalog();break;
+    case "more":state.limit+=PAGE;renderGrid();break;
+    case "spin":spin();break;
+    case "open-cart":openCart();break;
+    case "inc":cartChange(id,1);break;
+    case "dec":cartChange(id,-1);break;
+    case "rm":cartRemove(id);break;
+    case "checkout":state.cartView="checkout";renderCart();break;
+    case "back":state.cartView="list";renderCart();break;
+    case "close":closeOv(t.closest(".overlay"));break;
+    case "to-catalog":closeOv($("cart-ov"));state.cartView="list";if(location.hash==="#catalog"){var c=$("catalog");if(c)c.scrollIntoView();}else location.hash="catalog";break;
+    case "reset-filters":state.cat="all";state.q="";state.saleOnly=false;state.nw=0;state.nh=0;$("search").value="";$("nw").value="";$("nh").value="";renderShop();break;
+    case "reset-niche":state.nw=0;state.nh=0;$("nw").value="";$("nh").value="";renderGrid();break;
+    case "open-login":if(state.admin)location.hash="admin";else openLogin();break;
+    case "new":openForm(null);break;
+    case "edit":openForm(id);break;
+    case "del":
+      if(state.delArm===id){
+        state.products=state.products.filter(function(x){return x.id!==id;});state.delArm=null;
+        saveProducts();renderAdmin();renderShop();renderCart();toast("Товар удалён");
+      }else{
+        state.delArm=id;renderAdmin();
+        setTimeout(function(){if(state.delArm===id){state.delArm=null;renderAdmin();}},4000);
+      }
+      break;
+    case "reset-demo":
+      if(state.resetArm){
+        state.resetArm=false;state.products=SEED.map(norm);state.cart=[];saveProducts();saveCart();lsSet(LS_PRIZE,null);
+        t.textContent="Сбросить демо-данные";t.classList.remove("danger");
+        renderAdmin();renderShop();renderCart();restoreWheel();toast("Демо-данные восстановлены");
+      }else{
+        state.resetArm=true;t.textContent="Точно сбросить?";t.classList.add("danger");
+        setTimeout(function(){if(state.resetArm){state.resetArm=false;t.textContent="Сбросить демо-данные";t.classList.remove("danger");}},4000);
+      }
+      break;
+    case "logout":state.admin=false;ssSet(SS_AUTH,null);location.hash="catalog";route();break;
+    case "img-clear":state.formImg="";$("pf-img").value="";updateFormImg();break;
+  }
+});
+document.addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=e.target.id;
+  if(f==="niche-form"){location.hash="catalog";var c=$("catalog");if(c)c.scrollIntoView();}
+  else if(f==="login-form"){
+    credOk($("lg-login").value.trim(),$("lg-pass").value).then(function(ok){
+      if(ok){
+        state.admin=true;ssSet(SS_AUTH,"1");$("lg-pass").value="";closeOv($("login-ov"));
+        if(location.hash==="#admin")route();else location.hash="admin";
+      }else $("lg-error").textContent="Неверный логин или пароль.";
+    });
+  }
+  else if(f==="cred-form")saveCred();
+  else if(f==="product-form")saveForm();
+  else if(f==="checkout-form"){
+    var name=$("co-name").value.trim(),phone=$("co-phone").value.replace(/\D/g,"");
+    if(!name){$("co-error").textContent="Укажите имя.";return;}
+    if(phone.length<7){$("co-error").textContent="Укажите телефон для связи.";return;}
+    var pz=activePrize();state.orderPrize=pz?prizeText(pz):"";
+    if(pz){var rec=lsGet(LS_PRIZE);if(rec){rec.used=true;lsSet(LS_PRIZE,rec);}}
+    state.orderName=name;state.cart=[];saveCart();state.cartView="done";renderCart();updateWheelUI();
+  }
+});
+$("nw").addEventListener("input",function(){state.nw=parseFloat(this.value)||0;renderGrid();});
+$("nh").addEventListener("input",function(){state.nh=parseFloat(this.value)||0;renderGrid();});
+$("search").addEventListener("input",function(){state.q=this.value;renderGrid();});
+$("sort").addEventListener("change",function(){state.sort=this.value;renderGrid();});
+$("cart-btn").addEventListener("click",openCart);
+$("login-btn").addEventListener("click",function(){if(state.admin)location.hash="admin";else openLogin();});
+$("pf-img").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  readImage(f,function(url){
+    if(url){state.formImg=url;$("pf-error").textContent="";}
+    else $("pf-error").textContent="Не удалось прочитать изображение. Попробуйте другой файл.";
+    updateFormImg();
+  });
+});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape")return;
+  var o=[].slice.call(document.querySelectorAll(".overlay:not([hidden])"));
+  if(o.length)closeOv(o[o.length-1]);
+});
+window.addEventListener("hashchange",route);
+
+/* Колесо скидок и подарков */
+var PRIZES=[
+  {t:"disc",v:3,short:"−3%"},
+  {t:"gift",short:"Доставка",full:"бесплатная доставка"},
+  {t:"disc",v:5,short:"−5%"},
+  {t:"gift",short:"Колонка",full:"умная колонка Sonar Home"},
+  {t:"disc",v:7,short:"−7%"},
+  {t:"gift",short:"Установка",full:"бесплатная установка"},
+  {t:"disc",v:10,short:"−10%"},
+  {t:"gift",short:"Наушники",full:"наушники Sonar Buds Max"}
+];
+var SEG=360/PRIZES.length;
+function prizeText(p){return p.t==="disc"?"скидка "+p.v+"% на заказ":"подарок, "+p.full;}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function canSpin(p){return !p||(p.used&&p.day!==today());}
+function activePrize(){var p=lsGet(LS_PRIZE);return (p&&!p.used&&PRIZES[p.i])?PRIZES[p.i]:null;}
+function prizeRows(pz,sub,d2){
+  if(!pz)return "";
+  if(pz.t==="disc")return '<div class="prow"><span class="muted">Сумма</span><span>'+money(sub)+'</span></div><div class="prow"><span>Скидка с колеса ('+pz.v+'%)</span><span>−'+money(d2)+'</span></div>';
+  return '<div class="prow"><span>Подарок</span><span>'+esc(pz.full)+'</span></div>';
+}
+function wpt(rad,a){var t=a*Math.PI/180;return [rad*Math.sin(t),-rad*Math.cos(t)];}
+function buildWheel(){
+  var R=102,s="",i,list="";
+  for(i=0;i<PRIZES.length;i++){
+    var pr=PRIZES[i],a0=i*SEG,c=a0+SEG/2,p0=wpt(R,a0),p1=wpt(R,a0+SEG);
+    s+='<path class="w-seg '+(pr.t==="disc"?"w-disc":"w-gift")+'" d="M0 0L'+r(p0[0])+' '+r(p0[1])+'A'+R+' '+R+' 0 0 1 '+r(p1[0])+' '+r(p1[1])+'Z"/>';
+    s+=c<180
+      ?'<text class="w-txt" transform="rotate('+(c-90)+')" x="94" y="4" text-anchor="end">'+esc(pr.short)+'</text>'
+      :'<text class="w-txt" transform="rotate('+(c+90)+')" x="-94" y="4" text-anchor="start">'+esc(pr.short)+'</text>';
+    list+=pr.t==="disc"?'<li><b>'+esc(pr.short)+'</b><span>скидка на весь заказ</span></li>':'<li class="gift"><b>Подарок</b><span>'+esc(pr.full)+'</span></li>';
+  }
+  s+='<circle class="w-ring" r="'+R+'"/><circle class="w-hub" r="13"/>';
+  $("wheel-svg").innerHTML=s;
+  $("prize-list").innerHTML=list;
+}
+function setRot(deg,anim){
+  var el=$("wheel-rot");
+  if(!anim)el.style.transition="none";
+  el.style.transform="rotate("+deg+"deg)";
+  if(!anim){void el.offsetWidth;el.style.transition="";}
+}
+function updateWheelUI(){
+  var p=lsGet(LS_PRIZE),can=canSpin(p),btn=$("spin-btn"),res=$("wheel-result"),has=!!(p&&!p.used&&PRIZES[p.i]);
+  btn.disabled=state.spinning||!can;
+  btn.textContent=can?(p?"Крутить ещё раз":"Крутить колесо"):(p.used?"Приходите завтра":"Приз выигран");
+  $("wheel-cart").hidden=!has||state.spinning;
+  if(state.spinning)res.textContent="Колесо крутится...";
+  else if(has)res.textContent="Ваш приз: "+prizeText(PRIZES[p.i])+". Он уже применён в корзине.";
+  else if(p&&p.used)res.textContent=p.day===today()?"Приз использован в заказе. Новая попытка завтра.":"Прошлый приз использован. Можно крутить снова.";
+  else res.textContent="Скидка до 10% или подарок. Одна попытка в день.";
+}
+function restoreWheel(){
+  var p=lsGet(LS_PRIZE);
+  state.rot=(p&&PRIZES[p.i])?360*5-(p.i*SEG+SEG/2):0;
+  setRot(state.rot,false);
+  updateWheelUI();
+}
+function spin(){
+  if(state.spinning)return;
+  var p=lsGet(LS_PRIZE);
+  if(!canSpin(p)){updateWheelUI();return;}
+  var i=Math.floor(Math.random()*PRIZES.length),jit=(Math.random()-.5)*(SEG-14);
+  var quick=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  state.spinning=true;updateWheelUI();
+  state.rot=Math.ceil(state.rot/360)*360+360*5-(i*SEG+SEG/2)+jit;
+  setRot(state.rot,true);
+  setTimeout(function(){
+    lsSet(LS_PRIZE,{i:i,day:today(),used:false});
+    state.spinning=false;updateWheelUI();renderCart();
+    toast("Ваш приз: "+prizeText(PRIZES[i]));
+  },quick?50:4800);
+}
+
+/* Запуск */
+(function init(){
+  $("pf-cat").innerHTML=CATS.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>';}).join("");
+  $("pf-energy").innerHTML='<option value="">Нет</option>'+"ABCDEFG".split("").map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join("");
+  state.admin=ssGet(SS_AUTH)==="1";
+  loadProducts();loadCart();
+  renderFootCats();buildWheel();renderShop();renderCart();refreshHeader();restoreWheel();
+  route();
+})();
+})();
+</script>
+
+</body></html>
